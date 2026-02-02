@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.projectwomenshop.controller.MainController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <top>
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <VBox spacing="5" style="-fx-border-color: #ddd; -fx-padding: 10;">
+                <Label text="Capital" textFill="grey"/>
+                <Label fx:id="capitalLabel" text="30000.0 €">
+                    <font><Font name="System Bold" size="18"/></font>
+                </Label>
+            </VBox>
+            <VBox spacing="5" style="-fx-border-color: #ddd; -fx-padding: 10;">
+                <Label text="Total Revenue" textFill="grey"/>
+                <Label fx:id="revenueLabel" text="0.0 €" textFill="green">
+                    <font><Font name="System Bold" size="18"/></font>
+                </Label>
+            </VBox>
+             <VBox spacing="5" style="-fx-border-color: #ddd; -fx-padding: 10;">
+                <Label text="Total Cost" textFill="grey"/>
+                <Label fx:id="costLabel" text="0.0 €" textFill="red">
+                    <font><Font name="System Bold" size="18"/></font>
+                </Label>
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="20" bottom="20"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Filter by Category:"/>
+                <ComboBox fx:id="categoryFilter"/>
+                <Button text="Sort by Price" onAction="#sortProducts"/>
+            </HBox>
+            
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="nameCol" text="Name" prefWidth="150"/>
+                    <TableColumn fx:id="typeCol" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="purchaseCol" text="Purchase €" prefWidth="100"/>
+                    <TableColumn fx:id="saleCol" text="Sale €" prefWidth="100"/>
+                    <TableColumn fx:id="discountCol" text="Discount €" prefWidth="100"/>
+                    <TableColumn fx:id="stockCol" text="Stock" prefWidth="80"/>
+                    <TableColumn fx:id="sizeCol" text="Size" prefWidth="60"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="15" alignment="TOP_CENTER">
+            <padding><Insets left="15"/></padding>
+            <Label text="Actions" style="-fx-font-weight: bold;"/>
+            
+            <Button text="Buy Stock" onAction="#onBuyStock" maxWidth="Infinity"/>
+            <Button text="Sell Item" onAction="#onSellItem" maxWidth="Infinity"/>
+            <Button fx:id="toggleDiscountButton" text="Apply Discounts" onAction="#onToggleDiscounts" maxWidth="Infinity"/>
+            
+            <Label text="Management" style="-fx-font-weight: bold; -fx-padding: 20 0 0 0;"/>
+            <Button text="Add Product" onAction="#onAddProduct" maxWidth="Infinity"/>
+            <Button text="Edit Product" onAction="#onEditProduct" maxWidth="Infinity"/>
+            <Button text="Delete Product" onAction="#onDeleteProduct" maxWidth="Infinity"/>
+        </VBox>
+    </right>
+
+</BorderPane>
